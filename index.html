@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#21152f"><meta name="description" content="A pocket-sized collection of useful tools.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<title>Toolbox · Pocket utilities</title>
+<style>
+:root{color-scheme:dark;--bg:#130f1b;--panel:#21182d;--panel2:#2b203a;--line:#59416f;--purple:#bd8cff;--mint:#b7ffe9;--muted:#b8a9c9;--text:#f7f0ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#51356b 0%,transparent 55%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)}
+main{max-width:760px;margin:auto;padding:42px 0 56px}.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--mint);font-weight:800}.hero{padding:12px 4px 28px}h1{font-size:clamp(2.4rem,10vw,4.5rem);line-height:.98;margin:12px 0;color:#fff;letter-spacing:-.06em}.hero p{color:var(--muted);max-width:34rem;margin:16px 0 0}.tools{display:grid;gap:14px}.tool{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;background:linear-gradient(135deg,#302340,#20182b);border:1px solid var(--line);border-radius:22px;padding:19px;min-height:108px;box-shadow:0 10px 30px #0003;transition:transform .15s,border-color .15s}.tool:active{transform:scale(.985);border-color:var(--purple)}.glyph{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:#bd8cff22;border:1px solid #bd8cff66;font-size:1.9rem;flex:none}.tool h2{margin:0 0 4px;font-size:1.15rem}.tool p{margin:0;color:var(--muted);font-size:.9rem}.arrow{margin-left:auto;color:var(--purple);font-size:1.4rem}footer{margin-top:30px;color:#8f7da3;font-size:.8rem;text-align:center}.install{margin-top:20px;background:#b7ffe9;color:#1b2c28;border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:.9rem;display:none}
+</style>
+</head>
+<body><main>
+<header class="hero"><div class="eyebrow">PHIL'S POCKET UTILITIES</div><h1>Toolbox<span style="color:var(--purple)">.</span></h1><p>Small, focused tools that live right on your phone. No account, no clutter — just open and make something.</p><button class="install" id="install">＋ Install Toolbox</button></header>
+<section class="tools" id="tools" aria-label="Available tools">
+<a class="tool" href="./tools/audio-studio/"><span class="glyph">🎙️</span><span><h2>Audio Studio</h2><p>Record, layer, edit and add effects to your voice.</p></span><span class="arrow">›</span></a>
+</section>
+<footer>Atomic purple edition · Built to work on your phone</footer>
+</main>
+<script>
+let promptEvent;const installBtn=document.querySelector('#install');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;installBtn.style.display='inline-block'});installBtn.addEventListener('click',async()=>{if(!promptEvent)return;promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;installBtn.style.display='none'});if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
