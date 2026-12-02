@@ -13,11 +13,9 @@ main{max-width:760px;margin:auto;padding:42px 0 56px}.eyebrow{letter-spacing:.18
 </head>
 <body><main>
 <header class="hero"><div class="eyebrow">PHIL'S POCKET UTILITIES</div><h1>Toolbox<span style="color:var(--purple)">.</span></h1><p>Small, focused tools that live right on your phone. No account, no clutter — just open and make something.</p><button class="install" id="install">＋ Install Toolbox</button></header>
-<section class="tools" id="tools" aria-label="Available tools">
-<a class="tool" href="./tools/audio-studio/"><span class="glyph">🎙️</span><span><h2>Audio Studio</h2><p>Record, layer, edit and add effects to your voice.</p></span><span class="arrow">›</span></a>
-</section>
+<section class="tools" id="tools" aria-label="Available tools"></section>
 <footer>Atomic purple edition · Built to work on your phone</footer>
 </main>
 <script>
-let promptEvent;const installBtn=document.querySelector('#install');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;installBtn.style.display='inline-block'});installBtn.addEventListener('click',async()=>{if(!promptEvent)return;promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;installBtn.style.display='none'});if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const TOOLS=[{name:'Audio Studio',description:'Record, layer, edit and add effects to your voice.',icon:'🎙️',url:'./tools/audio-studio/'}];const toolsEl=document.querySelector('#tools');TOOLS.forEach(tool=>{const a=document.createElement('a');a.className='tool';a.href=tool.url;a.innerHTML='<span class="glyph"></span><span><h2></h2><p></p></span><span class="arrow">›</span>';a.querySelector('.glyph').textContent=tool.icon;a.querySelector('h2').textContent=tool.name;a.querySelector('p').textContent=tool.description;toolsEl.appendChild(a)});let promptEvent;const installBtn=document.querySelector('#install');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;installBtn.style.display='inline-block'});installBtn.addEventListener('click',async()=>{if(!promptEvent)return;promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;installBtn.style.display='none'});if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
