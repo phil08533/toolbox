@@ -1,0 +1,14 @@
+{
+  "name": "Toolbox",
+  "short_name": "Toolbox",
+  "description": "A pocket-sized collection of useful tools.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#130f1b",
+  "theme_color": "#21152f",
+  "icons": [
+    {"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
